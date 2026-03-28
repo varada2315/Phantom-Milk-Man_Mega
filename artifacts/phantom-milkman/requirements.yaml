@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For fluid animations, page transitions, and the pulsing effect on new data"
+  "date-fns": "For elegant timestamp formatting"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+  "react-hook-form": "For robust login form state management"
+  "@hookform/resolvers": "For Zod validation integration"
+
+images:
+  - path: "artifacts/phantom-milkman/public/images/login-bg.png"
+    description: "A dark, premium, abstract 3D fluid wave background in deep navy and cyan with subtle bioluminescent glows, evoking a sense of scientific analysis and high-tech fluid dynamics."
+    aspect_ratio: "16:9"
+  - path: "artifacts/phantom-milkman/public/images/phantom-logo.png"
+    description: "A minimalist, elegant logo mark representing a stylized ghost or phantom merged with a drop of milk, rendered in luminous cyan wireframe against a transparent background."
+    aspect_ratio: "1:1"
+
+notes:
+  - Using @workspace/api-client-react for generated hooks.
+  - Injecting JWT token via request options in the hooks since customFetch might not be configured for local storage in the lib.
+  - Using existing shadcn ui components where applicable, but adding custom dashboard components.

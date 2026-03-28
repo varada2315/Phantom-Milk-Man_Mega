@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Phantom Milk Man API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: readings
+    description: Milk readings
 paths:
   /healthz:
     get:
@@ -24,7 +27,82 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      description: Authenticate with username and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /readings:
+    get:
+      operationId: getReadings
+      tags: [readings]
+      summary: Get all readings
+      description: Returns all milk readings sorted by latest first
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of readings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadingsResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /data:
+    post:
+      operationId: submitReading
+      tags: [readings]
+      summary: Submit a milk reading
+      description: Receives milk quality data from Raspberry Pi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReadingInput"
+      responses:
+        "200":
+          description: Reading stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadingRecord"
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     HealthStatus:
       type: object
@@ -34,3 +112,103 @@ components:
       required:
         - status
 
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required:
+        - username
+        - password
+
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        username:
+          type: string
+      required:
+        - token
+        - username
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    ReadingInput:
+      type: object
+      properties:
+        name:
+          type: string
+        impedance:
+          type: number
+        temperature:
+          type: number
+        pH:
+          type: number
+        microbial:
+          type: number
+        status:
+          type: string
+        confidence:
+          type: number
+      required:
+        - name
+        - impedance
+        - temperature
+        - pH
+        - microbial
+        - status
+        - confidence
+
+    ReadingRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        impedance:
+          type: number
+        temperature:
+          type: number
+        pH:
+          type: number
+        microbial:
+          type: number
+        status:
+          type: string
+        confidence:
+          type: number
+        timestamp:
+          type: string
+      required:
+        - id
+        - name
+        - impedance
+        - temperature
+        - pH
+        - microbial
+        - status
+        - confidence
+        - timestamp
+
+    ReadingsResponse:
+      type: object
+      properties:
+        readings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReadingRecord"
+        total:
+          type: integer
+      required:
+        - readings
+        - total

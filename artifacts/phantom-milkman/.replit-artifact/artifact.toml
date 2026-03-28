@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Phantom - The Milk Man"
+version = "1.0.0"
+id = "artifacts/phantom-milkman"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23457
+
+[services.development]
+run = "pnpm --filter @workspace/phantom-milkman run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/phantom-milkman", "run", "build" ]
+publicDir = "artifacts/phantom-milkman/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23457"
+BASE_PATH = "/"
