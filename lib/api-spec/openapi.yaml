@@ -19,7 +19,6 @@ paths:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -28,12 +27,42 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
 
+  /register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "200":
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "409":
+          description: Username or email already taken
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /login:
     post:
       operationId: login
       tags: [auth]
       summary: Login
-      description: Authenticate with username and password
       requestBody:
         required: true
         content:
@@ -59,7 +88,6 @@ paths:
       operationId: getReadings
       tags: [readings]
       summary: Get all readings
-      description: Returns all milk readings sorted by latest first
       security:
         - bearerAuth: []
       responses:
@@ -80,8 +108,7 @@ paths:
     post:
       operationId: submitReading
       tags: [readings]
-      summary: Submit a milk reading
-      description: Receives milk quality data from Raspberry Pi
+      summary: Submit a milk reading from Raspberry Pi
       requestBody:
         required: true
         content:
@@ -109,8 +136,18 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
+
+    RegisterRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+      required: [username, email, password]
 
     LoginRequest:
       type: object
@@ -119,9 +156,7 @@ components:
           type: string
         password:
           type: string
-      required:
-        - username
-        - password
+      required: [username, password]
 
     LoginResponse:
       type: object
@@ -130,17 +165,14 @@ components:
           type: string
         username:
           type: string
-      required:
-        - token
-        - username
+      required: [token, username]
 
     ErrorResponse:
       type: object
       properties:
         error:
           type: string
-      required:
-        - error
+      required: [error]
 
     ReadingInput:
       type: object
@@ -159,14 +191,7 @@ components:
           type: string
         confidence:
           type: number
-      required:
-        - name
-        - impedance
-        - temperature
-        - pH
-        - microbial
-        - status
-        - confidence
+      required: [name, impedance, temperature, pH, microbial, status, confidence]
 
     ReadingRecord:
       type: object
@@ -189,16 +214,7 @@ components:
           type: number
         timestamp:
           type: string
-      required:
-        - id
-        - name
-        - impedance
-        - temperature
-        - pH
-        - microbial
-        - status
-        - confidence
-        - timestamp
+      required: [id, name, impedance, temperature, pH, microbial, status, confidence, timestamp]
 
     ReadingsResponse:
       type: object
@@ -209,6 +225,4 @@ components:
             $ref: "#/components/schemas/ReadingRecord"
         total:
           type: integer
-      required:
-        - readings
-        - total
+      required: [readings, total]

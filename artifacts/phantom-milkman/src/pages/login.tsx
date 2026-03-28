@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { usePhantomLogin } from "@/hooks/use-phantom-api";
-import { Loader2, Lock, User, Hexagon } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -14,13 +14,9 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>;
 
 export default function Login() {
-  const { mutate: login, isPending } = usePhantomLogin();
+  const { mutate: login, isPending, isError, error } = usePhantomLogin();
   
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginForm>({
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
   });
 
@@ -29,108 +25,73 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-background">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={`${import.meta.env.BASE_URL}images/login-bg.png`}
-          alt="Abstract dark fluid background"
-          className="w-full h-full object-cover opacity-40 mix-blend-screen"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background" />
-      </div>
+    <div className="min-h-screen bg-background flex flex-col font-sans">
+      <header className="px-6 py-4 flex items-center border-b border-slate-100 bg-white">
+        <Link href="/" className="flex items-center gap-2">
+          <img src={`${import.meta.env.BASE_URL}images/phantom-logo.png`} alt="Phantom Logo" className="w-8 h-8 rounded-lg" />
+          <span className="font-display font-bold text-xl tracking-tight">Phantom</span>
+        </Link>
+      </header>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-md px-6"
-      >
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl">
-          
-          <div className="flex flex-col items-center text-center mb-8">
-            <div className="relative w-16 h-16 mb-6">
-              <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full animate-pulse" />
-              <div className="relative w-full h-full bg-secondary/80 border border-primary/30 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
-                <img 
-                  src={`${import.meta.env.BASE_URL}images/phantom-logo.png`}
-                  alt="Logo"
-                  className="w-8 h-8"
-                />
-              </div>
+      <div className="flex-1 flex items-center justify-center p-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-[400px]"
+        >
+          <div className="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
+            <div className="flex flex-col items-center mb-8 text-center">
+              <img src={`${import.meta.env.BASE_URL}images/phantom-logo.png`} alt="Logo" className="w-14 h-14 mb-4 rounded-2xl shadow-sm border border-slate-100" />
+              <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">Welcome Back</h1>
+              <p className="text-sm text-muted-foreground mt-1">Sign in to access your telemetry dashboard</p>
             </div>
-            <h1 className="text-3xl font-display font-bold text-white tracking-tight">Phantom</h1>
-            <p className="text-muted-foreground mt-2 font-medium tracking-wide uppercase text-sm">Sensory Uplink Protocol</p>
-          </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider ml-1">
-                Operator ID
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <User className="h-5 w-5 text-muted-foreground" />
-                </div>
+            {isError && (
+              <div className="mb-6 p-3.5 bg-red-50 text-red-600 rounded-xl text-sm text-center border border-red-100 font-medium">
+                {(error as any)?.message || "Invalid credentials. Please try again."}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <div>
+                <label className="block text-sm font-semibold mb-1.5 text-foreground">Username</label>
                 <input
                   {...register("username")}
                   type="text"
-                  placeholder="admin"
-                  className="w-full bg-black/40 border border-white/10 text-white rounded-xl py-3 pl-11 pr-4 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-muted-foreground/50"
-                  autoComplete="username"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                  placeholder="Enter your username"
                 />
+                {errors.username && <p className="text-red-500 text-xs mt-1 font-medium">{errors.username.message}</p>}
               </div>
-              {errors.username && (
-                <p className="text-destructive text-sm mt-1 ml-1">{errors.username.message}</p>
-              )}
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider ml-1">
-                Access Code
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-muted-foreground" />
-                </div>
+              
+              <div>
+                <label className="block text-sm font-semibold mb-1.5 text-foreground">Password</label>
                 <input
                   {...register("password")}
                   type="password"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                   placeholder="••••••••"
-                  className="w-full bg-black/40 border border-white/10 text-white rounded-xl py-3 pl-11 pr-4 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-muted-foreground/50"
-                  autoComplete="current-password"
                 />
+                {errors.password && <p className="text-red-500 text-xs mt-1 font-medium">{errors.password.message}</p>}
               </div>
-              {errors.password && (
-                <p className="text-destructive text-sm mt-1 ml-1">{errors.password.message}</p>
-              )}
-            </div>
 
-            <button
-              type="submit"
-              disabled={isPending}
-              className="w-full relative group mt-8"
-            >
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-xl blur opacity-30 group-hover:opacity-60 transition duration-500 group-hover:duration-200" />
-              <div className="relative flex items-center justify-center gap-2 bg-card border border-white/10 text-white font-semibold py-3.5 px-4 rounded-xl group-hover:bg-card/80 transition-all">
-                {isPending ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin text-primary" />
-                    <span>Establishing Link...</span>
-                  </>
-                ) : (
-                  <>
-                    <Hexagon className="w-5 h-5 text-primary" />
-                    <span>Initialize Uplink</span>
-                  </>
-                )}
-              </div>
-            </button>
-          </form>
-          
-        </div>
-      </motion.div>
+              <button
+                type="submit"
+                disabled={isPending}
+                className="w-full bg-foreground text-background py-3.5 rounded-xl font-medium hover:bg-foreground/90 transition-all flex items-center justify-center gap-2 mt-4 shadow-md"
+              >
+                {isPending ? <Loader2 className="w-5 h-5 animate-spin" /> : "Login"}
+              </button>
+            </form>
+
+            <div className="mt-8 text-center border-t border-slate-100 pt-6">
+              <p className="text-sm text-muted-foreground">
+                New here? <Link href="/signup" className="text-primary font-semibold hover:underline">Sign Up</Link>
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </div>
   );
 }

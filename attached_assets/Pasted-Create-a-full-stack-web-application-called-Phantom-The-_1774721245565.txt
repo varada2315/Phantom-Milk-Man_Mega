@@ -1,0 +1,188 @@
+Create a full-stack web application called "Phantom - The Milk Man".
+
+TECH STACK:
+- Backend: FastAPI (Python)
+- Frontend: HTML, CSS, JavaScript
+- Database: SQLite
+
+IMPORTANT PROJECT CONTEXT:
+This system detects milk spoilage using impedance measurement at 1kHz frequency (Electrochemical Impedance concept).
+
+- Impedance is the PRIMARY parameter
+- All other values (pH, microbial count, temperature) are derived from impedance
+- Higher impedance → Fresh milk
+- Lower impedance → Spoiled milk
+
+-------------------------------------
+
+1. USER AUTHENTICATION SYSTEM
+
+Create a full user system with database storage.
+
+Database table: users
+- id
+- username
+- email
+- password (hashed using bcrypt)
+
+Features:
+- Signup (Register new user)
+- Login (Authenticate existing user)
+- Store users in database
+- Password hashing (DO NOT store plain passwords)
+- Session or JWT-based authentication
+
+API endpoints:
+- POST /register
+- POST /login
+
+After login → redirect to dashboard
+
+-------------------------------------
+
+2. HOME PAGE (LANDING PAGE)
+
+Route: "/"
+
+Design a beautiful, modern homepage with WHITE / LIGHT elegant theme.
+
+Content:
+- Title: "Phantom - The Milk Man"
+- Subtitle: "AI-powered milk spoilage detection using impedance sensing"
+- Description:
+  Explain that the system uses electrode-based impedance measurement + ML to detect freshness
+
+Sections:
+- How it works
+- Features:
+  - Real-time detection
+  - ML prediction
+  - IoT-based sensing
+- Benefits:
+  - Safe consumption
+  - Smart monitoring
+
+Buttons:
+- Login
+- Sign Up
+
+-------------------------------------
+
+3. DASHBOARD (AFTER LOGIN)
+
+Route: "/dashboard"
+
+UI REQUIREMENTS:
+- White elegant theme
+- Clean layout with cards
+- Rounded corners, soft shadows
+- Minimal modern design
+
+MAIN FEATURE:
+Make IMPEDANCE the most important parameter.
+
+Display:
+- Large highlighted card:
+  - Impedance (Ohms) — BIG and prominent
+  - Status (Fresh / Borderline / Spoiled)
+  - Confidence %
+
+- Add a freshness indicator bar based on impedance
+
+- Show interpretation:
+  High impedance → Fresh
+  Low impedance → Spoiled
+
+- Add small explanation text:
+  "Milk freshness is determined using impedance-based sensing"
+
+-------------------------------------
+
+4. DATA TABLE
+
+Show all readings in a table:
+
+Columns:
+- Name
+- Impedance (Ohms)
+- Status (colored badge)
+- Confidence %
+- pH
+- Temperature
+- Microbial
+- Timestamp
+
+Status colors:
+- Fresh → Green
+- Borderline → Orange
+- Spoiled → Red
+
+-------------------------------------
+
+5. LIVE DATA
+
+- Auto-refresh dashboard every 3 seconds using fetch()
+- Fetch from backend endpoint
+
+-------------------------------------
+
+6. BACKEND (FastAPI)
+
+Create endpoints:
+
+- POST /api/data
+  Receives data from Raspberry Pi and stores in DB
+
+- GET /api/readings
+  Returns all readings sorted latest first
+
+Database table: readings
+- id
+- name
+- impedance
+- temperature
+- pH
+- microbial
+- status
+- confidence
+- timestamp
+
+-------------------------------------
+
+7. PROJECT STRUCTURE
+
+- main.py (FastAPI app)
+- models.py (Users + Readings)
+- templates/ (HTML pages)
+- static/ (CSS + JS)
+- database setup included
+
+-------------------------------------
+
+8. SECURITY
+
+- Use bcrypt for password hashing
+- Validate login properly
+- Protect dashboard route (only logged-in users)
+
+-------------------------------------
+
+9. VPS READY
+
+- Backend must run on:
+  uvicorn main:app --host 0.0.0.0 --port 8000
+
+-------------------------------------
+
+10. BONUS FEATURES
+
+- Show logged-in username on dashboard
+- Logout button
+- Highlight latest reading
+
+-------------------------------------
+
+FINAL FLOW:
+Home Page → Signup/Login → Dashboard → Live Milk Data
+
+Ensure everything is fully connected and working.

@@ -20,18 +20,23 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Artifacts
 
 ### `artifacts/phantom-milkman` — Phantom: The Milk Man
-- React + Vite frontend, dark premium design
-- Login page with JWT auth (username: admin, password: 1234)
-- Dashboard with live-updating milk quality readings (every 3s)
-- Status badges: Fresh (green), Marginal (yellow), Spoiled (red)
-- Framer Motion animations
+- React + Vite frontend, white/light elegant design
+- Landing page at `/` with hero, feature sections, and CTA buttons
+- Login at `/login`, Sign Up at `/signup`, Dashboard at `/dashboard`
+- Full user registration with bcrypt password hashing
+- Dashboard: Impedance as PRIMARY metric, freshness indicator bar
+- Status badges: Fresh (green), Borderline (orange), Spoiled (red)
+- Live auto-refresh every 3 seconds, Framer Motion animations
 - Preview path: `/`
+- Default admin: username `admin`, password `1234`
 
 ### `artifacts/api-server` — API Server
 - Express 5, handles all `/api/*` routes
-- `POST /api/login` — JWT auth
+- `POST /api/register` — user signup with bcrypt hashing
+- `POST /api/login` — login against users DB with bcrypt compare
 - `GET /api/readings` — all readings, latest first (requires Bearer token)
-- `POST /api/data` — ingest reading from Raspberry Pi
+- `POST /api/data` — ingest reading from Raspberry Pi (no auth needed)
+- Seeds default admin user (admin/1234) on first startup if no users exist
 
 ## Structure
 

@@ -8,7 +8,6 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -16,7 +15,20 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Authenticate with username and password
+ * @summary Register a new user
+ */
+export const RegisterBody = zod.object({
+  username: zod.string(),
+  email: zod.string(),
+  password: zod.string(),
+});
+
+export const RegisterResponse = zod.object({
+  token: zod.string(),
+  username: zod.string(),
+});
+
+/**
  * @summary Login
  */
 export const LoginBody = zod.object({
@@ -30,7 +42,6 @@ export const LoginResponse = zod.object({
 });
 
 /**
- * Returns all milk readings sorted by latest first
  * @summary Get all readings
  */
 export const GetReadingsResponse = zod.object({
@@ -51,8 +62,7 @@ export const GetReadingsResponse = zod.object({
 });
 
 /**
- * Receives milk quality data from Raspberry Pi
- * @summary Submit a milk reading
+ * @summary Submit a milk reading from Raspberry Pi
  */
 export const SubmitReadingBody = zod.object({
   name: zod.string(),

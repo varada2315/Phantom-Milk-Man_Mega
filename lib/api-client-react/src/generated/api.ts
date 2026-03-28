@@ -24,6 +24,7 @@ import type {
   ReadingInput,
   ReadingRecord,
   ReadingsResponse,
+  RegisterRequest,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -36,7 +37,6 @@ type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const getHealthCheckUrl = () => {
@@ -112,7 +112,92 @@ export function useHealthCheck<
 }
 
 /**
- * Authenticate with username and password
+ * @summary Register a new user
+ */
+export const getRegisterUrl = () => {
+  return `/api/register`;
+};
+
+export const register = async (
+  registerRequest: RegisterRequest,
+  options?: RequestInit,
+): Promise<LoginResponse> => {
+  return customFetch<LoginResponse>(getRegisterUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(registerRequest),
+  });
+};
+
+export const getRegisterMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof register>>,
+    TError,
+    { data: BodyType<RegisterRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof register>>,
+  TError,
+  { data: BodyType<RegisterRequest> },
+  TContext
+> => {
+  const mutationKey = ["register"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof register>>,
+    { data: BodyType<RegisterRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return register(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type RegisterMutationResult = NonNullable<
+  Awaited<ReturnType<typeof register>>
+>;
+export type RegisterMutationBody = BodyType<RegisterRequest>;
+export type RegisterMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Register a new user
+ */
+export const useRegister = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof register>>,
+    TError,
+    { data: BodyType<RegisterRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof register>>,
+  TError,
+  { data: BodyType<RegisterRequest> },
+  TContext
+> => {
+  return useMutation(getRegisterMutationOptions(options));
+};
+
+/**
  * @summary Login
  */
 export const getLoginUrl = () => {
@@ -199,7 +284,6 @@ export const useLogin = <
 };
 
 /**
- * Returns all milk readings sorted by latest first
  * @summary Get all readings
  */
 export const getGetReadingsUrl = () => {
@@ -275,8 +359,7 @@ export function useGetReadings<
 }
 
 /**
- * Receives milk quality data from Raspberry Pi
- * @summary Submit a milk reading
+ * @summary Submit a milk reading from Raspberry Pi
  */
 export const getSubmitReadingUrl = () => {
   return `/api/data`;
@@ -339,7 +422,7 @@ export type SubmitReadingMutationBody = BodyType<ReadingInput>;
 export type SubmitReadingMutationError = ErrorType<unknown>;
 
 /**
- * @summary Submit a milk reading
+ * @summary Submit a milk reading from Raspberry Pi
  */
 export const useSubmitReading = <
   TError = ErrorType<unknown>,

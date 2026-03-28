@@ -13,3 +13,4 @@ export * from "./loginResponse";
 export * from "./readingInput";
 export * from "./readingRecord";
 export * from "./readingsResponse";
+export * from "./registerRequest";

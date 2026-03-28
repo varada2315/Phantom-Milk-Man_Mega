@@ -1,10 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useLogin as useGeneratedLogin, useGetReadings as useGeneratedGetReadings } from "@workspace/api-client-react";
+import { 
+  useLogin as useGeneratedLogin, 
+  useGetReadings as useGeneratedGetReadings,
+  useRegister as useGeneratedRegister 
+} from "@workspace/api-client-react";
 import { getAuthHeaders, setAuth, clearAuth } from "@/lib/auth";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 
-// Wrapper for login to handle local storage and routing
 export function usePhantomLogin() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -14,7 +17,7 @@ export function usePhantomLogin() {
       onSuccess: (data) => {
         setAuth(data.token, data.username);
         toast({
-          title: "Access Granted",
+          title: "Login Successful",
           description: `Welcome back, ${data.username}.`,
         });
         setLocation("/dashboard");
@@ -22,7 +25,7 @@ export function usePhantomLogin() {
       onError: (error: any) => {
         toast({
           variant: "destructive",
-          title: "Authentication Failed",
+          title: "Login Failed",
           description: error?.message || "Invalid credentials. Please try again.",
         });
       }
@@ -30,18 +33,44 @@ export function usePhantomLogin() {
   });
 }
 
-// Wrapper for readings to handle auth headers and auto-refresh
+export function usePhantomRegister() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  
+  return useGeneratedRegister({
+    mutation: {
+      onSuccess: (data) => {
+        setAuth(data.token, data.username);
+        toast({
+          title: "Account Created",
+          description: `Welcome, ${data.username}.`,
+        });
+        setLocation("/dashboard");
+      },
+      onError: (error: any) => {
+        toast({
+          variant: "destructive",
+          title: "Registration Failed",
+          description: error?.message || "An error occurred during registration.",
+        });
+      }
+    }
+  });
+}
+
 export function usePhantomReadings() {
   const [, setLocation] = useLocation();
   
   return useGeneratedGetReadings({
     query: {
-      // Auto-refresh every 3 seconds
       refetchInterval: 3000,
       refetchIntervalInBackground: true,
       retry: (failureCount, error: any) => {
-        // Stop retrying on auth errors
-        if (error?.status === 401) return false;
+        if (error?.status === 401) {
+          clearAuth();
+          setLocation("/login");
+          return false;
+        }
         return failureCount < 3;
       }
     },
@@ -58,10 +87,10 @@ export function useLogout() {
 
   return () => {
     clearAuth();
-    queryClient.clear(); // Clear all cached queries
+    queryClient.clear();
     toast({
       title: "Logged Out",
-      description: "You have been securely logged out.",
+      description: "You have been successfully logged out.",
     });
     setLocation("/");
   };

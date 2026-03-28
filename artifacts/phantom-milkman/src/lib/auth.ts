@@ -1,8 +1,12 @@
 export const TOKEN_KEY = "phantom_token";
-export const USERNAME_KEY = "phantom_user";
+export const USERNAME_KEY = "phantom_username";
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
+}
+
+export function getUsername(): string | null {
+  return localStorage.getItem(USERNAME_KEY);
 }
 
 export function setAuth(token: string, username: string): void {
@@ -18,4 +22,8 @@ export function clearAuth(): void {
 export function getAuthHeaders() {
   const token = getToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export function isLoggedIn(): boolean {
+  return !!getToken();
 }
