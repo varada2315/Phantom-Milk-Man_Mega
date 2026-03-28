@@ -16,9 +16,9 @@ import {
   Microscope, 
   CheckCircle2,
   Radio,
-  Monitor,
-  Milk
+  Monitor
 } from "lucide-react";
+import { MilkManIcon } from "@/components/icons/milkman-icon";
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 30 },
@@ -41,23 +41,8 @@ export default function Landing() {
       {/* Top Nav */}
       <header className="px-6 py-4 flex items-center justify-between border-b border-slate-100 bg-white sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-black flex items-center justify-center shadow-md">
-            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Head */}
-              <circle cx="9" cy="4" r="2.2" fill="white"/>
-              {/* Body */}
-              <path d="M5.5 14.5C5.5 11.5 6.5 9 9 9C11.5 9 12.5 11.5 12.5 14.5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-              {/* Legs */}
-              <path d="M6.5 14.5L5.5 20M11.5 14.5L12.5 20" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-              {/* Arm holding bottle */}
-              <path d="M12 11.5L15 10.5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-              {/* Bottle body */}
-              <rect x="15" y="8" width="3.5" height="6" rx="1" fill="white"/>
-              {/* Bottle neck */}
-              <rect x="15.8" y="5.5" width="1.9" height="2.5" rx="0.5" fill="white"/>
-              {/* Bottle cap */}
-              <rect x="15.5" y="4.8" width="2.5" height="1" rx="0.3" fill="rgba(255,255,255,0.7)"/>
-            </svg>
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-900 to-black flex items-center justify-center shadow-md">
+            <MilkManIcon className="w-7 h-7" />
           </div>
           <span className="font-display font-bold text-xl tracking-tight">
             <span className="text-black">Phantom</span>
@@ -417,16 +402,8 @@ export default function Landing() {
       <footer className="bg-foreground py-12 px-6 border-t border-slate-800 text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-black flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="9" cy="4" r="2.2" fill="white"/>
-                <path d="M5.5 14.5C5.5 11.5 6.5 9 9 9C11.5 9 12.5 11.5 12.5 14.5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M6.5 14.5L5.5 20M11.5 14.5L12.5 20" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M12 11.5L15 10.5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                <rect x="15" y="8" width="3.5" height="6" rx="1" fill="white"/>
-                <rect x="15.8" y="5.5" width="1.9" height="2.5" rx="0.5" fill="white"/>
-                <rect x="15.5" y="4.8" width="2.5" height="1" rx="0.3" fill="rgba(255,255,255,0.7)"/>
-              </svg>
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-900 to-black flex items-center justify-center">
+              <MilkManIcon className="w-6 h-6" />
             </div>
             <span className="font-display font-bold text-xl">
               <span className="text-white">Phantom</span>
