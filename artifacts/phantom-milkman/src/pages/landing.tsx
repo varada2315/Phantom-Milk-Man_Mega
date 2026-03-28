@@ -16,7 +16,8 @@ import {
   Microscope, 
   CheckCircle2,
   Radio,
-  Monitor
+  Monitor,
+  Milk
 } from "lucide-react";
 
 const fadeUpVariant = {
@@ -40,8 +41,13 @@ export default function Landing() {
       {/* Top Nav */}
       <header className="px-6 py-4 flex items-center justify-between border-b border-slate-100 bg-white sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <img src={`${import.meta.env.BASE_URL}images/phantom-logo.png`} alt="Phantom Logo" className="w-8 h-8 rounded-lg" />
-          <span className="font-display font-bold text-xl tracking-tight">Phantom</span>
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-black flex items-center justify-center shadow-md">
+            <Milk className="w-5 h-5 text-white" />
+          </div>
+          <span className="font-display font-bold text-xl tracking-tight">
+            <span className="text-black">Phantom</span>
+            <span className="text-purple-600">: The Milk Man</span>
+          </span>
         </div>
         <div className="flex items-center gap-4">
           <Link href="/login" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Login</Link>
@@ -395,9 +401,15 @@ export default function Landing() {
       {/* Footer */}
       <footer className="bg-foreground py-12 px-6 border-t border-slate-800 text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <span className="font-display font-bold text-xl text-white">Phantom</span>
-            <span className="text-sm">&copy; 2025 The Milk Man. All rights reserved.</span>
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-black flex items-center justify-center">
+              <Milk className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-display font-bold text-xl">
+              <span className="text-white">Phantom</span>
+              <span className="text-purple-400">: The Milk Man</span>
+            </span>
+            <span className="text-sm">&copy; 2025. All rights reserved.</span>
           </div>
           <div className="flex gap-6 text-sm font-medium">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
