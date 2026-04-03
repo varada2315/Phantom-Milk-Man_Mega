@@ -11,9 +11,9 @@ export function TopNav() {
       <div className="flex h-16 items-center justify-between px-6 w-full max-w-[1600px] mx-auto">
         <div className="flex items-center gap-3">
           <img
-            src={`${import.meta.env.BASE_URL}images/milkman-logo.png`}
+            src={`${import.meta.env.BASE_URL}images/milkman-logo-v2.png`}
             alt="Phantom Milkman Logo"
-            className="w-10 h-10 rounded-xl object-cover shadow-md"
+            className="w-10 h-10 object-contain"
           />
           <h1 className="text-xl font-display font-bold tracking-tight">
             <span className="text-foreground">Phantom</span>
