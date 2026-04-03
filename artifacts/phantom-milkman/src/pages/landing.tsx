@@ -41,9 +41,11 @@ export default function Landing() {
       {/* Top Nav */}
       <header className="px-6 py-4 flex items-center justify-between border-b border-slate-100 bg-white sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-900 to-black flex items-center justify-center shadow-md">
-            <MilkManIcon className="w-7 h-7" />
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}images/milkman-logo.png`}
+            alt="Phantom Milkman Logo"
+            className="w-10 h-10 rounded-xl object-cover shadow-md"
+          />
           <span className="font-display font-bold text-xl tracking-tight">
             <span className="text-black">Phantom</span>
             <span className="text-purple-600">: The Milk Man</span>
@@ -402,9 +404,11 @@ export default function Landing() {
       <footer className="bg-foreground py-12 px-6 border-t border-slate-800 text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-900 to-black flex items-center justify-center">
-              <MilkManIcon className="w-6 h-6" />
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}images/milkman-logo.png`}
+              alt="Phantom Milkman Logo"
+              className="w-9 h-9 rounded-lg object-cover"
+            />
             <span className="font-display font-bold text-xl">
               <span className="text-white">Phantom</span>
               <span className="text-purple-400">: The Milk Man</span>

@@ -1,7 +1,6 @@
 import { useLogout } from "@/hooks/use-phantom-api";
 import { LogOut } from "lucide-react";
 import { USERNAME_KEY } from "@/lib/auth";
-import { MilkManIcon } from "@/components/icons/milkman-icon";
 
 export function TopNav() {
   const logout = useLogout();
@@ -11,9 +10,11 @@ export function TopNav() {
     <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl">
       <div className="flex h-16 items-center justify-between px-6 w-full max-w-[1600px] mx-auto">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-900 to-black flex items-center justify-center shadow-md">
-            <MilkManIcon className="w-7 h-7" />
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}images/milkman-logo.png`}
+            alt="Phantom Milkman Logo"
+            className="w-10 h-10 rounded-xl object-cover shadow-md"
+          />
           <h1 className="text-xl font-display font-bold tracking-tight">
             <span className="text-foreground">Phantom</span>
             <span className="text-purple-500">: The Milk Man</span>
